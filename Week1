@@ -1,1 +1,60 @@
+import java.util.*;
 
+public class RockPaperScissors {
+    // Method to decide winner of one round
+    public static String playRound(String playerMove, String computerMove) {
+        if (playerMove.equals(computerMove)) {
+            return "Draw";
+        } else if ((playerMove.equals("Rock") && computerMove.equals("Scissors")) ||
+                   (playerMove.equals("Paper") && computerMove.equals("Rock")) ||
+                   (playerMove.equals("Scissors") && computerMove.equals("Paper"))) {
+            return "Player Wins";
+        } else {
+            return "Computer Wins";
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
+
+        String[] moves = {"Rock", "Paper", "Scissors"};
+        int rounds = 5; // suggested number of rounds
+
+        int wins = 0, losses = 0, draws = 0;
+
+        System.out.println("🎮 Welcome to Rock-Paper-Scissors!");
+        System.out.println("Enter your move (Rock, Paper, Scissors):");
+
+        // Round loop
+        for (int i = 1; i <= rounds; i++) {
+            System.out.print("Round " + i + " - Your move: ");
+            String playerMove = sc.nextLine().trim();
+
+            // Computer move
+            String computerMove = moves[rand.nextInt(3)];
+
+            // Decide result
+            String result = playRound(playerMove, computerMove);
+
+            // Update counters
+            if (result.equals("Player Wins")) wins++;
+            else if (result.equals("Computer Wins")) losses++;
+            else draws++;
+
+            // Print round summary
+            System.out.printf("Round %d | Player: %s | Computer: %s | Result: %s%n",
+                              i, playerMove, computerMove, result);
+        }
+
+        // Final summary
+        double winPercentage = (wins * 100.0) / rounds;
+        System.out.println("\n📊 Final Summary:");
+        System.out.println("Wins: " + wins);
+        System.out.println("Losses: " + losses);
+        System.out.println("Draws: " + draws);
+        System.out.printf("Win %% = %.2f%%%n", winPercentage);
+
+        sc.close();
+    }
+}
